@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding: A Nova Era da Programação</title>
+    <style>
+        /* === Variáveis CSS e Reset === */
+        :root {
+            --bg-color: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --border-color: #334155;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === Tipografia e Layout === */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin: 2rem 0 1rem;
+            color: #f8fafc;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary);
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-style: italic;
+            color: #cbd5e1;
+        }
+
+        /* === Quiz Section === */
+        .quiz-section {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        .quiz-header {
+            margin-bottom: 2rem;
+        }
+
+        .question-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #f8fafc;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: #0f172a;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+        }
+
+        .option-input {
+            margin-right: 1rem;
+            accent-color: var(--primary);
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Classes Dinâmicas de Correção */
+        .correct-answer {
+            background-color: var(--success) !important;
+            border-color: var(--success) !important;
+            color: #fff !important;
+        }
+
+        .wrong-answer {
+            background-color: var(--danger) !important;
+            border-color: var(--danger) !important;
+            color: #fff !important;
+        }
+
+        /* Botão e Resultado */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 2rem;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:disabled {
+            background-color: var(--border-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 2px solid var(--primary);
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .container { padding: 1.5rem 1rem; }
+            .question-card { padding: 1rem; }
+            .option-label { padding: 0.5rem 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ================= ARTICLE SECTION ================= -->
+        <header>
+            <h1>O que é Vibe Coding?</h1>
+            <p>A nova era da programação e a ruína do desenvolvedor preguiçoso</p>
+        </header>
+
+        <main>
+            <section id="article-content">
+                <p>Imagine a clássica caverna de um programador sênior. Você espera encontrar alguém com olheiras profundas, digitando freneticamente em uma tela preta cheia de letras verdes, imerso em sofrimento e dor enquanto tenta decifrar a sintaxe complexa de algoritmos obscuros. No entanto, o que vemos hoje é radicalmente diferente.</p>
+                
+                <p>Em vez de digitar cada linha de código exaustivamente, o programador moderno está recostado na cadeira, pede para o computador criar uma aplicação completa e, em questão de minutos, a magia acontece. Isso não é feitiçaria; essa é a nova religião da tecnologia conhecida como <strong>Vibe Coding</strong>.</p>
+
+                <h2>De Pedreiro a Arquiteto</h2>
+                <p>Para entender o Vibe Coding, precisamos voltar à "idade da pedra" da programação — que, surpreendentemente, foi há apenas dois ou três anos. Antigamente, programar era estritamente sobre <em>sintaxe</em>. O desenvolvedor atuava como um pedreiro digital: carregando tijolos (linhas de código), alinhando o nível (fechando chaves e ponto e vírgula) e garantindo que nada desmoronasse.</p>
+
+                <blockquote>
+                    "Eu não escrevo mais código. Eu apenas gerencio a vibe." <br>
+                    <small>— Andrej Karpathy (Ex-Tesla e OpenAI)</small>
+                </blockquote>
+
+                <p>Com ferramentas como GitHub Copilot, Cursor, ChatGPT e Claude, o desenvolvedor deixa de ser o pedreiro e se torna o arquiteto, ou melhor, o <strong>maestro</strong>. Você não toca os instrumentos; você dita a intenção, o fluxo e a lógica. A Inteligência Artificial cuida da sintaxe, enquanto você cuida do resultado final.</p>
+
+                <h2>As Bananas Doces: Vantagens do Vibe Coding</h2>
+                <p>O Vibe Coding traz benefícios revolucionários para a produtividade e a inovação tecnológica:</p>
+                <ul>
+                    <li><strong>Velocidade Absurda:</strong> O que antes levava uma semana, hoje pode ser feito em uma tarde. O <em>boilerplate</em> (código repetitivo de configuração) é gerado instantaneamente.</li>
+                    <li><strong>Fim do Bloqueio Criativo:</strong> A barreira de entrada para transformar uma ideia em um protótipo funcional praticamente desaparece.</li>
+                    <li><strong>Democratização do Desenvolvimento:</strong> O jogo foi nivelado. Inglês claro e boa lógica passaram a ser as linguagens de programação mais valiosas do mercado.</li>
+                </ul>
+
+                <h2>As Bananas Podres: Os Riscos Ocultos</h2>
+                <p>Mas, como em toda revolução, há predadores escondidos nessa selva de facilidades. Adotar o Vibe Coding sem responsabilidade pode ser perigoso:</p>
+                <ul>
+                    <li><strong>A Ilusão de Competência:</strong> A IA gera um código lindo, mas se ele quebrar, você sabe consertar? Estamos criando uma geração de "passageiros" que não sabem dirigir o carro manualmente caso o GPS falhe.</li>
+                    <li><strong>O Código Frankenstein:</strong> Colar pedaços de código gerados por IA sem pensar na arquitetura resulta em um sistema frágil, ilegível e repleto de débito técnico.</li>
+                    <li><strong>Dependência Cega:</strong> A atrofia da habilidade técnica. Se você delegar 100% do pensamento à máquina, se tornará obsoleto quando a máquina não precisar mais do maestro.</li>
+                </ul>
+
+                <h2>O Veredito Final</h2>
+                <p>O Vibe Coding é o futuro inegável, assim como a calculadora foi para a matemática. O perigo não está na ferramenta, está em quem a utiliza. Se você usar a IA para esconder sua ignorância, será facilmente substituído. Porém, se a usar para acelerar sua competência e focar na lógica estratégica, você será invencível.</p>
+                <p>Seja o piloto. Use a "vibe" para voar, mas não esqueça como pousar o avião manualmente se os motores falharem.</p>
+            </section>
+
+            <!-- ================= QUIZ SECTION ================= -->
+            <section class="quiz-section">
+                <div class="quiz-header">
+                    <h2>Quiz de Fixação: Vibe Coding</h2>
+                    <p>Teste seus conhecimentos. Cada vez que esta página é atualizada, 40% das perguntas mudam dinamicamente e a ordem é embaralhada!</p>
+                </div>
+
+                <form id="quiz-form">
+                    <div id="quiz-container">
+                        <!-- As perguntas serão injetadas via JavaScript aqui -->
+                    </div>
+                    <button type="button" id="btn-submit" class="btn-submit">Calcular Nota Final</button>
+                </form>
+
+                <div id="result-container" class="result-container">
+                    <div class="result-score" id="result-score">0/10</div>
+                    <div class="result-message" id="result-message"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        /**
+         * ------------------------------------------------------------------------
+         * BANCO DE DADOS SIMULADO (Pool de 20 perguntas)
+         * Em uma aplicação real, isso viria de uma query SQL via PHP.
+         * ------------------------------------------------------------------------
+         */
+        const questionPool = [
+            { id: 1, text: "O que é 'Vibe Coding'?", options: [
+                { text: "Programar focado na estética do editor de código.", correct: false },
+                { text: "Escrever código gerenciando o comportamento de IAs, com foco na lógica.", correct: true },
+                { text: "Uma nova linguagem de programação do Google.", correct: false },
+                { text: "Programar ouvindo música eletrônica.", correct: false }
+            ]},
+            { id: 2, text: "Quem popularizou o termo 'Vibe Coding'?", options: [
+                { text: "Elon Musk", correct: false },
+                { text: "Linus Torvalds", correct: false },
+                { text: "Andrej Karpathy", correct: true },
+                { text: "Bill Gates", correct: false }
+            ]},
+            { id: 3, text: "No contexto do Vibe Coding, qual é o papel do programador?", options: [
+                { text: "Ser um 'pedreiro' de código, digitando cada sintaxe.", correct: false },
+                { text: "Decorar documentações de bibliotecas.", correct: false },
+                { text: "Ser um arquiteto ou maestro da lógica e da intenção.", correct: true },
+                { text: "Corrigir apenas erros de digitação da IA.", correct: false }
+            ]},
+            { id: 4, text: "Qual é uma das maiores vantagens do Vibe Coding mencionadas?", options: [
+                { text: "Velocidade absurda de desenvolvimento e prototipagem.", correct: true },
+                { text: "O código gerado nunca tem bugs.", correct: false },
+                { text: "A dispensa de qualquer tipo de teste de software.", correct: false },
+                { text: "O código não precisa de servidores para rodar.", correct: false }
+            ]},
+            { id: 5, text: "Qual 'idioma' passa a ser considerado crucial na era do Vibe Coding?", options: [
+                { text: "Assembly", correct: false },
+                { text: "Binário", correct: false },
+                { text: "Inglês (para prompts) e Lógica.", correct: true },
+                { text: "Latim", correct: false }
+            ]},
+            { id: 6, text: "O que significa a 'Ilusão de Competência' no Vibe Coding?", options: [
+                { text: "O desenvolvedor dominar todas as linguagens.", correct: false },
+                { text: "Achar que sabe programar só porque a IA gerou um código que funciona.", correct: true },
+                { text: "A IA achar que é humana.", correct: false },
+                { text: "Saber consertar servidores mentalmente.", correct: false }
+            ]},
+            { id: 7, text: "O que é o 'Código Frankenstein'?", options: [
+                { text: "Um código escrito apenas no Halloween.", correct: false },
+                { text: "Um algoritmo focado em biotecnologia.", correct: false },
+                { text: "Um código feito de pedaços colados gerados por IA, resultando em débito técnico.", correct: true },
+                { text: "Um código perfeitamente modularizado e limpo.", correct: false }
+            ]},
+            { id: 8, text: "Qual é o perigo da dependência excessiva da IA no Vibe Coding?", options: [
+                { text: "A IA pode roubar seu computador.", correct: false },
+                { text: "Esquecer a sintaxe e o funcionamento básico da computação sob o capô.", correct: true },
+                { text: "O código gerado fica lento automaticamente.", correct: false },
+                { text: "A internet fica sobrecarregada.", correct: false }
+            ]},
+            { id: 9, text: "A adoção do Vibe Coding é comparada ao uso de qual invenção?", options: [
+                { text: "A roda", correct: false },
+                { text: "O GPS", correct: false },
+                { text: "A bússola", correct: false },
+                { text: "A calculadora para fazer contas matemáticas.", correct: true }
+            ]},
+            { id: 10, text: "Como um verdadeiro mestre do Vibe Coding age?", options: [
+                { text: "Ele aceita cegamente tudo que a IA gera.", correct: false },
+                { text: "Ele revisa, entende, critica e refina o código gerado pela IA.", correct: true },
+                { text: "Ele recusa o uso de IA para programar.", correct: false },
+                { text: "Ele deleta o código da IA e reescreve tudo em C.", correct: false }
+            ]},
+            { id: 11, text: "Quais ferramentas são exemplos comuns de assistentes no Vibe Coding?", options: [
+                { text: "Photoshop e Illustrator.", correct: false },
+                { text: "Cursor, GitHub Copilot, ChatGPT e Claude.", correct: true },
+                { text: "Excel e Word.", correct: false },
+                { text: "WinRAR e VLC.", correct: false }
+            ]},
+            { id: 12, text: "O que acontece com a barreira de entrada para criar softwares na era da IA?", options: [
+                { text: "Ela diminui significativamente.", correct: true },
+                { text: "Ela aumenta, exigindo mais diplomas.", correct: false },
+                { text: "Ela se mantém exatamente igual.", correct: false },
+                { text: "Torna-se impossível entrar no mercado.", correct: false }
+            ]},
+            { id: 13, text: "O que é 'Boilerplate' no desenvolvimento de software?", options: [
+                { text: "Um tipo de erro no servidor.", correct: false },
+                { text: "Código repetitivo de configuração inicial de um projeto.", correct: true },
+                { text: "Uma biblioteca de animação CSS.", correct: false },
+                { text: "Um método de criptografia.", correct: false }
+            ]},
+            { id: 14, text: "No Vibe Coding, o foco principal do desenvolvedor muda de 'Como escrever' para:", options: [
+                { text: "Onde hospedar o site.", correct: false },
+                { text: "'O que construir' (a intenção do software).", correct: true },
+                { text: "Qual cor usar no terminal.", correct: false },
+                { text: "Quantas linhas o código terá.", correct: false }
+            ]},
+            { id: 15, text: "Se a IA gerar um código com falhas de segurança e o programador for apenas um 'passageiro', o que ocorre?", options: [
+                { text: "A IA corrige automaticamente em produção.", correct: false },
+                { text: "O código nem compila.", correct: false },
+                { text: "Ele sobe o código para produção sem perceber, causando riscos.", correct: true },
+                { text: "O servidor rejeita o código da IA.", correct: false }
+            ]},
+            { id: 16, text: "Por que um código gerado 100% por IA sem arquitetura pode ser perigoso?", options: [
+                { text: "A IA resolve o problema pontual de hoje, mas ignora a manutenção de longo prazo.", correct: true },
+                { text: "A IA gasta muita energia elétrica.", correct: false },
+                { text: "Os arquivos gerados são pesados demais.", correct: false },
+                { text: "Ele expira após 30 dias.", correct: false }
+            ]},
+            { id: 17, text: "Como o Vibe Coding afeta o bloqueio criativo?", options: [
+                { text: "Aumenta o bloqueio devido a muitas opções.", correct: false },
+                { text: "Ele praticamente o elimina, permitindo prototipação rápida de ideias.", correct: true },
+                { text: "Não tem efeito algum.", correct: false },
+                { text: "Faz o desenvolvedor dormir no teclado.", correct: false }
+            ]},
+            { id: 18, text: "Segundo o texto, o que é fundamental se os 'motores' (IAs) falharem?", options: [
+                { text: "Ligar para o suporte da OpenAI.", correct: false },
+                { text: "Saber pousar o avião manualmente (saber programar sem IA).", correct: true },
+                { text: "Mudar de profissão.", correct: false },
+                { text: "Esperar a internet voltar.", correct: false }
+            ]},
+            { id: 19, text: "Para evitar o desemprego na era do Vibe Coding, o programador deve:", options: [
+                { text: "Decorar a documentação do Java.", correct: false },
+                { text: "Digitar o mais rápido possível.", correct: false },
+                { text: "Usar a IA para acelerar sua competência e focar na arquitetura.", correct: true },
+                { text: "Parar de usar IAs para provar seu valor.", correct: false }
+            ]},
+            { id: 20, text: "O texto afirma que 'A sintaxe morreu'. O que vive agora?", options: [
+                { text: "A lógica.", correct: true },
+                { text: "O design gráfico.", correct: false },
+                { text: "O hardware.", correct: false },
+                { text: "O banco de dados relacional.", correct: false }
+            ]}
+        ];
+
+        /**
+         * ------------------------------------------------------------------------
+         * LÓGICA DE NEGÓCIO DO QUIZ (Substituição de 40% e Embaralhamento)
+         * ------------------------------------------------------------------------
+         */
+        
+        // Função auxiliar para embaralhar Arrays (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Função para selecionar as perguntas com regra de 40% de renovação
+        function getQuizQuestions() {
+            const STORAGE_KEY = 'vibe_coding_last_quiz_ids';
+            const previousIdsRaw = localStorage.getItem(STORAGE_KEY);
+            let previousIds = [];
+
+            if (previousIdsRaw) {
+                try {
+                    previousIds = JSON.parse(previousIdsRaw);
+                } catch(e) { console.error("Erro ao ler localStorage"); }
+            }
+
+            let finalQuestions = [];
+
+            // Se for o primeiro acesso ou não tivermos 10 questões salvas
+            if (previousIds.length !== 10) {
+                finalQuestions = shuffleArray(questionPool).slice(0, 10);
+            } else {
+                // REGRA OBRIGATÓRIA: Manter 60% (6) antigas e trocar 40% (4) por novas
+                
+                // 1. Filtrar as pools
+                let oldPool = questionPool.filter(q => previousIds.includes(q.id));
+                let newPool = questionPool.filter(q => !previousIds.includes(q.id));
+
+                // 2. Embaralhar pools
+                oldPool = shuffleArray(oldPool);
+                newPool = shuffleArray(newPool);
+
+                // 3. Pegar 6 da velha e 4 da nova (Garante mudança de 40%)
+                const selectedOld = oldPool.slice(0, 6);
+                const selectedNew = newPool.slice(0, 4);
+
+                // 4. Juntar tudo
+                finalQuestions = [...selectedOld, ...selectedNew];
+            }
+
+            // Embaralhar as 10 perguntas finais
+            finalQuestions = shuffleArray(finalQuestions);
+
+            // Salvar no localStorage o novo set de questões para a próxima atualização
+            const currentIds = finalQuestions.map(q => q.id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentIds));
+
+            return finalQuestions;
+        }
+
+        /**
+         * ------------------------------------------------------------------------
+         * RENDERIZAÇÃO DA INTERFACE FRONT-END
+         * ------------------------------------------------------------------------
+         */
+        const quizContainer = document.getElementById('quiz-container');
+        const btnSubmit = document.getElementById('btn-submit');
+        let currentQuizQuestions = [];
+
+        function renderQuiz() {
+            currentQuizQuestions = getQuizQuestions();
+            quizContainer.innerHTML = '';
+
+            currentQuizQuestions.forEach((q, index) => {
+                // Embaralha as opções internamente
+                const shuffledOptions = shuffleArray(q.options);
+                
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-card-${index}`;
+
+                const title = document.createElement('div');
+                title.className = 'question-text';
+                title.innerText = `${index + 1}. ${q.text}`;
+                card.appendChild(title);
+
+                const ul = document.createElement('ul');
+                ul.className = 'options-list';
+
+                shuffledOptions.forEach((opt, optIndex) => {
+                    const li = document.createElement('li');
+                    li.className = 'option-item';
+
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+                    label.id = `label-${index}-${optIndex}`;
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `question-${index}`;
+                    radio.value = opt.correct ? 'true' : 'false';
+                    radio.className = 'option-input';
+
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(opt.text));
+                    li.appendChild(label);
+                    ul.appendChild(li);
+                });
+
+                card.appendChild(ul);
+                quizContainer.appendChild(card);
+            });
+        }
+
+        /**
+         * ------------------------------------------------------------------------
+         * PROCESSAMENTO E AVALIAÇÃO DO RESULTADO
+         * ------------------------------------------------------------------------
+         */
+        btnSubmit.addEventListener('click', () => {
+            // Regra: Botão inativo após primeiro clique
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Nota Calculada!";
+
+            let score = 0;
+
+            currentQuizQuestions.forEach((q, index) => {
+                // Pega todos os inputs da pergunta atual
+                const radios = document.getElementsByName(`question-${index}`);
+                let answeredCorrectly = false;
+
+                radios.forEach((radio) => {
+                    // Desabilita os inputs para evitar mudanças
+                    radio.disabled = true;
+                    
+                    const parentLabel = radio.parentElement;
+
+                    // Verifica qual é a opção certa (value == 'true') e destaca de verde
+                    if (radio.value === 'true') {
+                        parentLabel.classList.add('correct-answer');
+                    }
+
+                    // Verifica se o usuário selecionou esta opção
+                    if (radio.checked) {
+                        if (radio.value === 'true') {
+                            score++;
+                        } else {
+                            // Se errou, destaca de vermelho a que ele selecionou
+                            parentLabel.classList.add('wrong-answer');
+                        }
+                    }
+                });
+            });
+
+            // Exibir Resultado Final
+            const resultContainer = document.getElementById('result-container');
+            const resultScore = document.getElementById('result-score');
+            const resultMessage = document.getElementById('result-message');
+
+            resultContainer.style.display = 'block';
+            resultScore.innerText = `${score} / 10`;
+
+            if (score === 10) {
+                resultMessage.innerText = "Excelente! Você é um Arquiteto de Software Mestre.";
+                resultScore.style.color = 'var(--success)';
+            } else if (score >= 7) {
+                resultMessage.innerText = "Muito bom! Você está surfando bem na onda do Vibe Coding.";
+                resultScore.style.color = 'var(--success)';
+            } else if (score >= 4) {
+                resultMessage.innerText = "Atenção! Não deixe a Inteligência Artificial fazer todo o seu trabalho.";
+                resultScore.style.color = '#f59e0b'; // Laranja
+            } else {
+                resultMessage.innerText = "Cuidado! Você corre o risco de virar um passageiro dependente.";
+                resultScore.style.color = 'var(--danger)';
+            }
+            
+            // Scroll suave para o resultado
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Inicializar aplicação
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
